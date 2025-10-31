@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acceso Inspectores - Sistema de Atrasos Estudiantiles</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #1f2937;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgb(0 0 0 / 0.1);
+      border: 1px solid #e5e7eb;
+    }
+
+    .error-message {
+      background: #fee2e2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="w-full max-w-md">
+    <!-- Back Button -->
+    <div class="mb-6">
+      <a href="index.html" class="inline-flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg transition">
+        <i class="fas fa-arrow-left"></i>
+        Volver al Inicio
+      </a>
+    </div>
+
+    <!-- Login Card -->
+    <div class="card">
+      <div class="p-8">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-shield-alt text-white text-2xl"></i>
+          </div>
+          <h1 class="text-2xl font-bold text-gray-800">Acceso Inspectores</h1>
+          <p class="text-gray-600 mt-2">Ingrese sus credenciales para acceder al panel administrativo</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="username" class="block text-gray-700 text-sm font-medium mb-2">Usuario</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Ingrese su usuario"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="password" class="block text-gray-700 text-sm font-medium mb-2">Contraseña</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Ingrese su contraseña"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              required
+            />
+          </div>
+
+          <!-- Error Message -->
+          <div id="errorMessage" class="error-message">
+            <i class="fas fa-exclamation-circle mr-2"></i>
+            Usuario o contraseña incorrectos
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-200"
+          >
+            Iniciar Sesión
+          </button>
+        </form>
+
+        <!-- Test Users Info -->
+        <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+          <p class="text-sm text-gray-600 mb-2">
+            <strong>Usuarios de prueba:</strong>
+          </p>
+          <div class="text-xs text-gray-500 space-y-1">
+            <div>inspector1 / inspector123</div>
+            <div>inspector2 / inspector456</div>
+            <div>admin / admin123</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simular usuarios de prueba (en un entorno real, esto sería validado en el backend)
+    const testUsers = {
+      'inspector1': 'inspector123',
+      'inspector2': 'inspector456',
+      'admin': 'admin123'
+    };
+
+    // Manejar envío del formulario
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const errorMessage = document.getElementById('errorMessage');
+
+      // Simular validación
+      if (testUsers[username] && testUsers[username] === password) {
+        // Login exitoso - redirigir al dashboard (en HTML, simulamos con alert)
+        alert('Login exitoso. Redirigiendo al dashboard...');
+        // En un entorno real, redirigirías: window.location.href = '/inspector/dashboard';
+        // Aquí, como es estático, puedes cambiar a otra página HTML o mostrar un mensaje.
+      } else {
+        // Mostrar error
+        errorMessage.style.display = 'block';
+        setTimeout(() => {
+          errorMessage.style.display = 'none';
+        }, 3000); // Ocultar después de 3 segundos
+      }
+    });
+  </script>
+</body>
+</html>
